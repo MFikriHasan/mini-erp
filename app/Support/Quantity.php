@@ -60,6 +60,12 @@ final class Quantity
         return bcsub(self::normalize($a), self::normalize($b), self::SCALE);
     }
 
+    /** Kebalikan tanda: "12.5" menjadi "-12.500", "-3" menjadi "3.000". */
+    public static function negate(string|int|float|null $value): string
+    {
+        return bcsub('0', self::normalize($value), self::SCALE);
+    }
+
     /** -1 jika a < b, 0 jika sama, 1 jika a > b. */
     public static function compare(string|int|float|null $a, string|int|float|null $b): int
     {

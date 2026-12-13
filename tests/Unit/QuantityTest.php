@@ -85,3 +85,11 @@ it('menampilkan kuantitas tanpa angka nol di belakang', function () {
         ->and(Quantity::plain(12.5))->toBe('12.5')
         ->and(Quantity::plain(null))->toBe('0');
 });
+
+it('membalik tanda kuantitas', function () {
+    expect(Quantity::negate('12.5'))->toBe('-12.500')
+        ->and(Quantity::negate('-3'))->toBe('3.000')
+        ->and(Quantity::negate('0'))->toBe('0.000')
+        ->and(Quantity::negate(null))->toBe('0.000')
+        ->and(Quantity::add('10', Quantity::negate('10')))->toBe('0.000');
+});
