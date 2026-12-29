@@ -53,6 +53,7 @@ class PurchaseOrdersTable
             ->recordActions([
                 ViewAction::make(),
                 PurchaseOrderActions::issue(),
+                PurchaseOrderActions::receive(),
                 PurchaseOrderActions::cancel(),
             ]);
     }

@@ -26,6 +26,7 @@ class ViewPurchaseOrder extends ViewRecord
 
         return [
             PurchaseOrderActions::issue($refresh),
+            PurchaseOrderActions::receive(),
             PurchaseOrderActions::cancel($refresh),
         ];
     }
